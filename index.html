@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠哥布林回家的路🏠</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('background.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 40px;
+        }
+
+        .telegram-icon {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+        }
+
+        .features {
+            font-size: 16px;
+            color: #b0b0b0;
+            letter-spacing: 3px;
+            line-height: 1.8;
+        }
+
+        .routes-container {
+            margin: 40px 0;
+        }
+
+        .route-button {
+            background: transparent;
+            border: 2px solid #dc3545;
+            border-radius: 12px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .route-button:hover {
+            background: rgba(220, 53, 69, 0.1);
+            border-color: #ff4757;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .route-title {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .route-url {
+            font-size: 18px;
+            color: #dc3545;
+            font-weight: 400;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0 30px;
+            gap: 20px;
+        }
+
+        .action-button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px 25px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .action-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .contact-text {
+            font-size: 15px;
+            color: #b0b0b0;
+            margin-bottom: 10px;
+        }
+
+        .email-link {
+            font-size: 18px;
+            color: #dc3545;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .email-link:hover {
+            color: #ff4757;
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .social-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #b0b0b0;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        .icon-label {
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #808080;
+            font-size: 13px;
+            line-height: 1.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer a {
+            color: #dc3545;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .telegram-icon {
+                width: 150px;
+                height: 150px;
+            }
+
+            .logo {
+                font-size: 56px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                letter-spacing: 4px;
+            }
+
+            .features {
+                font-size: 14px;
+            }
+
+            .route-title {
+                font-size: 18px;
+            }
+
+            .route-url {
+                font-size: 16px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .social-icons {
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="telegram-icon.jpg" alt="Telegram" class="telegram-icon">
+            <div class="logo">哥布林防失聯</div>
+            <div class="subtitle">上至天文、下至咸嘢，請多交流😎</div>
+            <div class="features">嚴禁「交換」、「買賣」、「廣告」、「CP」、「偷拍」、「簡體字」，請多分享</div>
+        </div>
+
+        <div class="routes-container">
+            <a href="https://t.me/xxxxxxxxxx" class="route-button">
+                <div class="route-title">哥布林回家的路(1)</div>
+                <div class="route-url">https://t.me/xxxxxxxxxx</div>
+            </a>
+
+            <a href="https://t.me/xxxxxxxxxx" class="route-button">
+                <div class="route-title">哥布林回家的路(2)</div>
+                <div class="route-url">https://t.me/xxxxxxxxxx</div>
+            </a>
+
+            <a href="https://t.me/xxxxxxxxxx" class="route-button">
+                <div class="route-title">哥布林回家的路(3)</div>
+                <div class="route-url">https://t.me/xxxxxxxxxx</div>
+            </a>
+        </div>
+        </div>
+
+        <div class="footer">
+            <p>Access is prohibited in areas not permitted by law and for users under the age of 18!</p>
+            <p>© 2026 HK Goblin  All rights reserved
